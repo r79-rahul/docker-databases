@@ -1,0 +1,14 @@
+# Environment
+.env
+
+# Backup files
+backups/
+
+# Logs
+logs/
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/

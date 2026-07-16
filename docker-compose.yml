@@ -1,0 +1,90 @@
+services:
+
+  mysql5:
+
+    image: mysql:5.7.44
+
+    container_name: mysql5
+
+    restart: unless-stopped
+
+    ports:
+      - "${MYSQL5_PORT}:3306"
+
+    environment:
+      TZ: ${TZ}
+
+      MYSQL_ROOT_PASSWORD: ${MYSQL5_ROOT_PASSWORD}
+
+      MYSQL_DATABASE: ${MYSQL5_DATABASE}
+
+      MYSQL_USER: ${MYSQL5_USER}
+
+      MYSQL_PASSWORD: ${MYSQL5_PASSWORD}
+
+    volumes:
+      - mysql5_data:/var/lib/mysql
+      - ./mysql5/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./mysql5/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - mysql_network
+
+
+
+  mysql8:
+
+    image: mysql:8.4.6
+
+    container_name: mysql8
+
+    restart: unless-stopped
+
+    ports:
+      - "${MYSQL8_PORT}:3306"
+
+    environment:
+      TZ: ${TZ}
+
+      MYSQL_ROOT_PASSWORD: ${MYSQL8_ROOT_PASSWORD}
+
+      MYSQL_DATABASE: ${MYSQL8_DATABASE}
+
+      MYSQL_USER: ${MYSQL8_USER}
+
+      MYSQL_PASSWORD: ${MYSQL8_PASSWORD}
+
+    volumes:
+      - mysql8_data:/var/lib/mysql
+      - ./mysql8/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./mysql8/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - mysql_network
+
+
+
+volumes:
+
+  mysql5_data:
+
+  mysql8_data:
+
+
+
+networks:
+
+  mysql_network:
+    driver: bridge
